@@ -16,7 +16,7 @@ class Post {
       id: json['id'],
       title: json['title'],
       image: json['image'],
-      price: (json['price'] as num),
+      price: json['price'],
     );
   }
 }

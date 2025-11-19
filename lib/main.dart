@@ -30,16 +30,16 @@ class _UserPageState extends State<UserPage> {
   @override
   void initState() {
     super.initState();
-    ApiService().fetchUser();
+    ApiService().fetchPosts();
   }
 
-  class ApiService{
+   ApiService{
     final Dio _dio = Dio();
     final String baseUrl = "https://fakestoreapi.com/products";
 
     Future<List<dynamic>> fetchPosts() async{
       try{
-        final response = await _dio().get(baseUrl);
+        final response = await _dio.get(baseUrl);
         if (response.statusCode == 200){
           List data = response.data;
           return data.map((json) => Posts.fromJson(json)).toList();
